@@ -9,7 +9,7 @@
     <style>
         body {
             font-family: 'Nunito', sans-serif;
-            background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);
+            background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%); /* Fundo levemente roxo/azulado como na foto */
             min-height: 100vh;
         }
         .glass-panel {
@@ -23,7 +23,7 @@
         }
         .btn-option:hover {
             transform: translateY(-2px);
-            box-shadow: 0 4px 6px rgba(225, 29, 72, 0.2);
+            box-shadow: 0 4px 6px rgba(99, 102, 241, 0.2);
         }
         .btn-option:active {
             transform: translateY(0);
@@ -43,6 +43,18 @@
             50% { transform: translateY(-10px); }
             100% { transform: translateY(0px); }
         }
+        /* Custom scrollbar para a lista de prêmios */
+        .custom-scroll::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9; 
+            border-radius: 4px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
     </style>
 </head>
 <body class="flex items-center justify-center p-4 text-slate-800">
@@ -50,12 +62,12 @@
     <div class="glass-panel w-full max-w-2xl p-6 md:p-10 relative overflow-hidden">
         
         <!-- DECORATION -->
-        <div class="absolute top-4 left-4 text-rose-300 text-3xl heart-float">❤️</div>
-        <div class="absolute bottom-4 right-4 text-rose-300 text-3xl heart-float" style="animation-delay: 1s;">❤️</div>
+        <div class="absolute top-4 left-4 text-indigo-400 text-3xl heart-float">💜</div>
+        <div class="absolute bottom-4 right-4 text-indigo-400 text-3xl heart-float" style="animation-delay: 1s;">💜</div>
 
         <!-- SCREEN 1: HOME -->
         <div id="screen-home" class="text-center space-y-6 block">
-            <h1 class="text-4xl md:text-5xl font-extrabold text-rose-600 mb-2">Quiz do Amor 💕</h1>
+            <h1 class="text-4xl md:text-5xl font-extrabold text-indigo-600 mb-2">Quiz do Amor 💕</h1>
             <p class="text-lg text-slate-600 font-semibold">Acabou a desculpa para não estudar!</p>
             <p class="text-md text-slate-500 mb-8">Responda as questões corretamente e ganhe prêmios especiais. Escolha a matéria para começar:</p>
             
@@ -74,9 +86,9 @@
 
         <!-- SCREEN 2: QUIZ -->
         <div id="screen-quiz" class="hidden space-y-6">
-            <div class="flex justify-between items-center mb-4 border-b-2 border-rose-100 pb-4">
-                <span id="quiz-progress" class="text-rose-600 font-bold text-lg">Pergunta 1/15</span>
-                <span class="text-slate-500 font-bold bg-rose-100 px-3 py-1 rounded-full">Prêmios: <span id="prize-count">0</span></span>
+            <div class="flex justify-between items-center mb-4 border-b-2 border-indigo-100 pb-4">
+                <span id="quiz-progress" class="text-indigo-600 font-bold text-lg">Pergunta 1/15</span>
+                <span class="text-slate-500 font-bold bg-indigo-100 px-3 py-1 rounded-full">Prêmios: <span id="prize-count">0</span></span>
             </div>
             
             <h2 id="question-text" class="text-2xl font-bold text-slate-700 min-h-[5rem] flex items-center">
@@ -90,12 +102,11 @@
 
         <!-- SCREEN 3: ENDGAME -->
         <div id="screen-end" class="hidden text-center space-y-6">
-            <h2 class="text-4xl font-extrabold text-rose-600 mb-2">Fim de Jogo! 🎉</h2>
+            <h2 class="text-4xl font-extrabold text-indigo-600 mb-2">Fim de Jogo! 🎉</h2>
             <p class="text-xl font-bold text-slate-700" id="final-score-text">Você acertou X de 15.</p>
             
-            <div class="bg-white rounded-xl p-6 shadow-inner text-left max-h-64 overflow-y-auto mt-6 border-2 border-rose-100">
-                <h3 class="text-xl font-bold text-rose-500 mb-4 text-center">🎁 Seus Prêmios Ganhos 🎁</h3>
-                <ul id="prizes-list" class="space-y-2 text-lg font-semibold text-slate-600">
+            <div class="bg-white/50 rounded-xl p-4 shadow-inner text-left max-h-72 overflow-y-auto mt-6 custom-scroll border border-indigo-100">
+                <ul id="prizes-list" class="space-y-3 text-lg font-semibold text-slate-700">
                     <!-- Prizes will be listed here -->
                 </ul>
             </div>
@@ -109,15 +120,15 @@
 
     <!-- PRIZE MODAL (Correct Answer) -->
     <div id="modal-correct" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl p-8 max-w-sm w-full text-center shadow-2xl modal-enter border-4 border-rose-400 relative">
+        <div class="bg-white rounded-3xl p-8 max-w-sm w-full text-center shadow-2xl modal-enter border-4 border-indigo-400 relative">
             <div class="text-5xl mb-4">🎉</div>
-            <h3 class="text-2xl font-black text-rose-600 mb-2">Resposta Correta!</h3>
+            <h3 class="text-2xl font-black text-indigo-600 mb-2">Resposta Correta!</h3>
             <p class="text-slate-600 mb-4 font-semibold">Você acabou de ganhar:</p>
-            <div class="bg-rose-100 text-rose-700 font-extrabold text-2xl py-4 rounded-xl mb-6 shadow-inner" id="prize-won-text">
+            <div class="bg-indigo-50 text-indigo-700 font-extrabold text-xl md:text-2xl py-4 px-2 rounded-xl mb-6 shadow-inner" id="prize-won-text">
                 Vale Date
             </div>
-            <button onclick="nextQuestion()" class="w-full bg-rose-500 hover:bg-rose-600 text-white font-bold py-3 rounded-xl shadow-md transition-colors">
-                Continuar ❤️
+            <button onclick="nextQuestion()" class="w-full bg-indigo-500 hover:bg-indigo-600 text-white font-bold py-3 rounded-xl shadow-md transition-colors">
+                Continuar 💜
             </button>
         </div>
     </div>
@@ -190,13 +201,31 @@
             ]
         };
 
-        const prizesList = [
+        // --- NEW EXPANDED PRIZES LIST ---
+        const allPrizesMaster = [
             "🍷 Vale Jantar Romântico",
             "💆‍♀️ Vale Massagem Relaxante",
             "💋 Vale Beijinhos (Muitos!)",
             "🎟️ Vale Cinema com Pipoca",
-            "🥰 Vale Date Especial"
+            "🥰 Vale Date Especial",
+            "🗺️ Vale Saída para um lugar misterioso",
+            "⏪ Vale Reprise do nosso primeiro encontro",
+            "🍫 Vale Doce",
+            "🍣 Vale Sushi",
+            "🛣️ Vale Passeio no Eixão",
+            "🍕 Vale Noite de Jogos (com pizza!)",
+            "🧺 Vale Piquenique no Parque",
+            "🌅 Vale Assistir ao Pôr do sol juntinhos",
+            "📺 Vale Escolher o Filme (sem reclamações)",
+            "🥞 Vale Café da manhã na cama",
+            "🍨 Vale Uma sobremesa extra",
+            "🦶 Vale Massagem nos pés",
+            "🫂 Vale Abraço apertado de 5 minutos",
+            "📸 Vale Sessão de fotos de casal",
+            "🧞‍♂️ Vale Um desejo (à sua escolha!)"
         ];
+
+        let availablePrizesDeck = [];
 
         // --- GAME STATE ---
         let currentSubject = '';
@@ -221,13 +250,36 @@
 
         // --- FUNCTIONS ---
 
+        // Função para embaralhar um array (Fisher-Yates Shuffle)
+        function shuffleArray(array) {
+            let currentIndex = array.length, randomIndex;
+            while (currentIndex > 0) {
+                randomIndex = Math.floor(Math.random() * currentIndex);
+                currentIndex--;
+                [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+            }
+            return array;
+        }
+
+        // Função para pegar um prêmio sem repetir
+        function getNextPrize() {
+            // Se o baralho de prêmios acabou, recarrega e embaralha novamente
+            if (availablePrizesDeck.length === 0) {
+                availablePrizesDeck = shuffleArray([...allPrizesMaster]);
+            }
+            // Tira o último prêmio do baralho embaralhado
+            return availablePrizesDeck.pop();
+        }
+
         function startGame(subject) {
             currentSubject = subject;
-            // Copy the array so we can safely play
             currentQuestions = [...questionsDB[subject]];
             currentQIndex = 0;
             score = 0;
             prizesWon = [];
+            
+            // Inicia um baralho novo e embaralhado de prêmios a cada novo jogo
+            availablePrizesDeck = shuffleArray([...allPrizesMaster]);
             
             prizeCountText.innerText = "0";
 
@@ -253,7 +305,7 @@
 
             qData.options.forEach((opt, index) => {
                 const btn = document.createElement('button');
-                btn.className = "btn-option bg-white border-2 border-slate-200 text-slate-700 font-bold py-4 px-4 rounded-xl text-left hover:border-rose-400 hover:bg-rose-50 w-full";
+                btn.className = "btn-option bg-white border-2 border-indigo-50 text-slate-700 font-bold py-4 px-4 rounded-xl text-left hover:border-indigo-400 hover:bg-indigo-50 w-full";
                 btn.innerText = opt;
                 btn.onclick = () => checkAnswer(index, qData.ans);
                 optionsContainer.appendChild(btn);
@@ -265,7 +317,9 @@
                 // Correct!
                 score++;
                 prizeCountText.innerText = score;
-                const randomPrize = prizesList[Math.floor(Math.random() * prizesList.length)];
+                
+                // Pega o próximo prêmio único do baralho
+                const randomPrize = getNextPrize();
                 prizesWon.push(randomPrize);
                 
                 prizeWonText.innerText = randomPrize;
@@ -297,7 +351,7 @@
             } else {
                 prizesWon.forEach(prize => {
                     const li = document.createElement('li');
-                    li.className = "bg-rose-50 border border-rose-100 p-3 rounded-lg flex items-center";
+                    li.className = "bg-white/80 border border-indigo-100 p-3 rounded-lg flex items-center shadow-sm";
                     li.innerText = prize;
                     ul.appendChild(li);
                 });
